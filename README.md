@@ -12,17 +12,28 @@ conversation out of it in a form you can read, edit or archive.
 
 ---
 
-## Quick start
+## Install (no build needed)
+
+1. Download `session-transfer-v0.1.0.zip` from the
+   [latest release](https://github.com/ahsansuryana/claude-session-extension/releases/latest)
+2. Extract it to a folder you will keep (Chrome reads the extension from there,
+   so do not delete it afterwards)
+3. Open `chrome://extensions` and turn on **Developer mode**
+4. Click **Load unpacked** and select the extracted folder
+   (the one that contains `manifest.json`)
+5. Open or reload <https://claude.ai>
+
+To update, extract the new zip over the same folder and press the reload icon
+on the extension's card.
+
+## Build from source
 
 ```bash
 npm install
 npm run build
 ```
 
-1. Open `chrome://extensions`
-2. Turn on **Developer mode**
-3. **Load unpacked** → select the `dist/` folder
-4. Open or reload <https://claude.ai>
+Then load the generated `dist/` folder with **Load unpacked** (steps 3–5 above).
 
 A save icon appears in the bottom-right corner. It is enabled on conversations
 and dimmed everywhere else. Click it; you get a JSON bundle.
@@ -46,7 +57,7 @@ Three things made saving feel slow. All are gone:
 Measured in a live tab: the spinner appears **59 ms** after the click. The
 remaining ~2.5 s is the conversation API round trip, which is the data itself.
 
-`dist/` is 23 KB total.
+`dist/` is 23 KB total (the release zip leaves out the source maps).
 
 ---
 
